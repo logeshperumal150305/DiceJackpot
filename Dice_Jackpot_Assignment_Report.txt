@@ -1,0 +1,123 @@
+Unity Developer Test: Dice Jackpot – Assignment Report
+
+Project Overview
+
+This project implements a casino-style Dice Jackpot game in Unity. The
+game contains three dice and a Roll button. Players roll the dice and
+win when all three dice display the same number. A pity system
+guarantees a jackpot after three consecutive losses.
+
+Objectives
+
+-   Create a single-scene Unity application.
+-   Implement three rolling dice.
+-   Detect visible face values after rolling.
+-   Determine win/loss conditions.
+-   Implement a pity system.
+-   Provide UI feedback and replay functionality.
+
+Functional Requirements
+
+1. Scene Setup
+
+-   Three dice are displayed in the scene.
+-   A Roll button starts the game round.
+-   The visible result of each die is clearly shown.
+
+2. Dice Roll Animation
+
+-   All dice begin rolling when the Roll button is pressed.
+-   Each die rotates at a slightly different speed.
+-   Roll duration is between 1 and 2 seconds.
+-   Dice stop in valid orientations showing a clear face value.
+
+3. Result Detection
+
+-   The game determines the value shown on each die.
+-   The values are compared after the roll ends.
+
+4. Win/Loss Logic
+
+-   Jackpot: All three dice show the same value.
+-   Loss: Any non-matching combination.
+
+5. Pity System
+
+-   Consecutive losses are tracked.
+-   First three attempts remain random.
+-   After three consecutive losses, the fourth attempt is forced to be a
+    jackpot.
+-   The counter resets after any win.
+
+6. User Feedback
+
+-   Display “JACKPOT!” for wins.
+-   Display “Try Again” for losses.
+-   Allow immediate replay after the round ends.
+
+Suggested Implementation
+
+Dice Controller
+
+Responsible for: - Rolling animation. - Random face generation. - Final
+face alignment.
+
+Game Manager
+
+Responsible for: - Managing game state. - Checking jackpot conditions. -
+Tracking consecutive losses. - Triggering guaranteed wins.
+
+UI Manager
+
+Responsible for: - Roll button interaction. - Result messages. -
+Enabling/disabling controls during rolls.
+
+Pity System Algorithm
+
+1.  Maintain a loss counter.
+2.  On each roll:
+    -   If loss counter is less than 3:
+        -   Generate random results.
+    -   If loss counter equals 3:
+        -   Force all dice to the same value.
+3.  Evaluate result:
+    -   Win → Reset loss counter.
+    -   Loss → Increment loss counter.
+
+Technical Notes
+
+2D Version
+
+-   Use sprites or UI images.
+-   Animate rotation using transforms.
+
+3D Version (Recommended)
+
+-   Use cube dice models.
+-   Apply Rigidbody forces and torque.
+-   Detect top face using vector comparison.
+-   Use physics-based rolling for realism.
+
+Bonus Features
+
+-   Smooth easing before dice stop.
+-   Particle effects for jackpots.
+-   Rolling and win sound effects.
+-   Dice collision physics.
+
+Deliverables
+
+1.  Windows executable (.exe).
+2.  Complete Unity project source.
+3.  Exported .unitypackage containing:
+    -   Scene file
+    -   Scripts
+    -   Assets
+    -   Required packages
+
+Conclusion
+
+The Dice Jackpot project demonstrates Unity development skills involving
+animation, physics, UI programming, game logic, randomization, and state
+management. The pity system ensures balanced gameplay while maintaining
+player engagement.
